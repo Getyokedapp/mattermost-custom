@@ -31,8 +31,8 @@ name: Upstream Release Sync
 
 on:
   schedule:
-    # Daily, off the hour so we are not in the release rush.
-    - cron: '23 3 * * *'
+    # Weekly on Monday, off the hour so we are not in the release rush.
+    - cron: '23 3 * * 1'
   workflow_dispatch:
     inputs:
       tag:
