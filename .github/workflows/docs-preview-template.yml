@@ -33,7 +33,7 @@ permissions:
 
 jobs:
   deploy:
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     steps:
       - name: Set pending commit status
         if: ${{ inputs.STATUS_CONTEXT != '' }}

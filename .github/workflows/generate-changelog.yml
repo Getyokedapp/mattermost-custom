@@ -86,7 +86,7 @@ jobs:
   # under another's.
   resolve:
     if: github.repository == 'mattermost/mattermost'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     permissions:
       contents: read
     outputs:
@@ -129,7 +129,7 @@ jobs:
   generate-changelog:
     needs: resolve
     if: needs.resolve.outputs.run == 'true'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     # Two runs for the same release would both push to its changelog branch.
     concurrency:
       group: generate-changelog-${{ needs.resolve.outputs.version }}

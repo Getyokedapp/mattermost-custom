@@ -32,7 +32,7 @@ permissions:
 jobs:
   warm:
     name: Warm Cypress deps cache
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     # workflow_dispatch can target any branch. Warming from one would write a
     # branch-scoped entry keyed on that branch's lockfile — quota spent on a key
     # no other branch can read, which is the churn this workflow exists to avoid.

@@ -13,7 +13,7 @@ permissions:
 jobs:
   cleanup:
     name: Delete preview from S3
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     if: github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - name: Configure AWS credentials

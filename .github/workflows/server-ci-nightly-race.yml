@@ -23,7 +23,7 @@ permissions:
 jobs:
   buildenv:
     name: Build Environment
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     outputs:
       build-server-tag: ${{ steps.calculate.outputs.BUILD_SERVER_TAG }}
     steps:
@@ -54,5 +54,5 @@ jobs:
       fips-enabled: false
       fullyparallel: false
       race-enabled: true
-      runner: ubuntu-22.04
+      runner: instabox-large
       allow-failure: true

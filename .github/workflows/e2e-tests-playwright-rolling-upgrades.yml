@@ -92,7 +92,7 @@ permissions: {}
 
 jobs:
   generate-build-variables:
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     outputs:
       branch: "${{ steps.build-vars.outputs.branch }}"
       build_id: "${{ steps.build-vars.outputs.build_id }}"
@@ -181,7 +181,7 @@ jobs:
   resolve-matrix:
     needs:
       - generate-build-variables
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     permissions:
       contents: read
       statuses: write

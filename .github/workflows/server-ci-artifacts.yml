@@ -43,7 +43,7 @@ jobs:
     permissions:
       statuses: write
     if: github.repository_owner == 'mattermost' && inputs.source-event == 'pull_request' && inputs.head-repository == github.repository
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     steps:
       - uses: mattermost/actions/delivery/update-commit-status@f324ac89b05cc3511cb06e60642ac2fb829f0a63
         env:
@@ -59,7 +59,7 @@ jobs:
     permissions:
       actions: read
       contents: read
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     needs:
       - update-initial-status
     steps:
@@ -108,7 +108,7 @@ jobs:
     permissions:
       actions: read
       contents: read
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     needs:
       - upload-artifacts
     outputs:
@@ -177,7 +177,7 @@ jobs:
           echo "Secure Image: \`mattermostdevelopment/mattermost-team-edition:${TAG}@${DOCKERHUB_IMAGE_DIGEST}\`" >> "${GITHUB_STEP_SUMMARY}"
 
   scan-docker-image:
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     needs:
       - build-docker
     env:
@@ -208,7 +208,7 @@ jobs:
     permissions:
       statuses: write
     if: (failure() || cancelled()) && inputs.source-event == 'pull_request'
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     needs:
       - build-docker
     steps:
@@ -226,7 +226,7 @@ jobs:
     permissions:
       statuses: write
     if: success() && inputs.source-event == 'pull_request'
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     needs:
       - build-docker
     steps:

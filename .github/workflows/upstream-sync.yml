@@ -57,7 +57,7 @@ env:
 jobs:
   sync:
     name: Sync upstream release
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     timeout-minutes: 90
     permissions:
       contents: write

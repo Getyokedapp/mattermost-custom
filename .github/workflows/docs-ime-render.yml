@@ -28,7 +28,7 @@ permissions:
 jobs:
   render:
     name: Render IME diagram PNG
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     if: github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - name: render/checkout

@@ -25,7 +25,7 @@ jobs:
   dispatch:
     name: Dispatch conflicting PRs to Cursor
     if: github.repository == 'mattermost/mattermost'
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     env:
       HAS_WEBHOOK: ${{ secrets.CURSOR_CONFLICTS_WEBHOOK_URL != '' && secrets.CURSOR_CONFLICTS_WEBHOOK_TOKEN != '' }}
     steps:

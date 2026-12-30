@@ -22,7 +22,7 @@ permissions:
 jobs:
   buildenv:
     name: Build Environment
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     permissions:
       contents: read
       pull-requests: read
@@ -83,7 +83,7 @@ jobs:
     name: Check generated files
     needs: buildenv
     if: needs.buildenv.outputs.relevant-changed == 'true'
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     services:
       # make default-roles-permissions snapshots a live database.
       postgres:
@@ -125,7 +125,7 @@ jobs:
     needs: buildenv
     # Only backports (release-* base) must keep a migration's version+name; new master migrations are expected.
     if: needs.buildenv.outputs.relevant-changed == 'true' && startsWith(github.base_ref, 'release-')
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     steps:
       - name: Checkout mattermost project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
@@ -145,7 +145,7 @@ jobs:
     name: check-style
     needs: buildenv
     if: needs.buildenv.outputs.relevant-changed == 'true'
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     steps:
       - name: Checkout mattermost project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
@@ -160,7 +160,7 @@ jobs:
     name: Vet API
     needs: buildenv
     if: needs.buildenv.outputs.relevant-changed == 'true'
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     steps:
       - name: Checkout mattermost project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
@@ -338,7 +338,7 @@ jobs:
     permissions:
       contents: read
       actions: write
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     steps:
       - name: Checkout mattermost project
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
@@ -383,7 +383,7 @@ jobs:
       (needs.test-mmctl-fips.result == 'success' || needs.test-mmctl-fips.result == 'skipped' || needs.test-mmctl-fips.result == 'failure') &&
       (needs.merge-postgres-fips-test-results.result == 'success' || needs.merge-postgres-fips-test-results.result == 'skipped' || needs.merge-postgres-fips-test-results.result == 'failure')
     permissions: {}
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     needs:
       - buildenv
       - merge-postgres-test-results

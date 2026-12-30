@@ -21,7 +21,7 @@ jobs:
       pull-requests: read
       statuses: write
     if: github.event.label.name == 'E2E Tests/verified'
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     steps:
       - name: ci/check-user-permission
         id: check-permission

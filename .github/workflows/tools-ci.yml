@@ -20,7 +20,7 @@ permissions:
 jobs:
   check-style:
     name: check-style (${{ matrix.tool }})
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     strategy:
       fail-fast: false
       matrix:
@@ -44,7 +44,7 @@ jobs:
 
   test:
     name: Test (${{ matrix.tool }})
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     strategy:
       fail-fast: false
       matrix:

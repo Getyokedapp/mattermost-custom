@@ -56,10 +56,10 @@ on:
         type: number
         default: 1
       runner:
-        description: "GitHub-hosted runner label (default: ubuntu-latest-8-cores)"
+        description: "Runner label (default: instabox-large)"
         required: false
         type: string
-        default: "ubuntu-latest-8-cores"
+        default: "instabox-large"
       race-enabled:
         description: "Run tests with Go race detector (-race)"
         required: false

@@ -83,7 +83,7 @@ concurrency:
 
 jobs:
   generate-build-variables:
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     outputs:
       branch: "${{ steps.build-vars.outputs.branch }}"
       build_id: "${{ steps.build-vars.outputs.build_id }}"
@@ -186,7 +186,7 @@ jobs:
     needs:
       - generate-build-variables
     if: inputs.should_run == 'false'
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     permissions:
       contents: read
       statuses: write
