@@ -15,7 +15,7 @@ permissions: {}
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     permissions:
       contents: read
     steps:

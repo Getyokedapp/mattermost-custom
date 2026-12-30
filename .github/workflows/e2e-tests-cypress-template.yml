@@ -145,7 +145,7 @@ jobs:
       group: e2e-status-publish-${{ inputs.commit_sha }}
       cancel-in-progress: false
       queue: max
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     permissions:
       contents: read
       id-token: write
@@ -242,7 +242,7 @@ jobs:
   # next warm populates the key.
   prep-deps:
     name: prep-deps
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 15
     permissions:
       contents: read
@@ -303,7 +303,7 @@ jobs:
   # Register the Test System IO run AFTER prep-deps so workers reach
   # dispatch-run within Test System IO's inactivity window.
   dispatch-begin:
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     needs: [prepare-run, prep-deps]
     permissions:
       contents: read
@@ -339,7 +339,7 @@ jobs:
 
   workers:
     name: dispatch-run-cypress-${{ inputs.server_edition }}-${{ matrix.worker_index }}
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     # The step below times out first: a slow worker then fails rather than being cancelled, so lane-result
     # still runs and triage reports the missing results instead of leaving its check waiting.
     timeout-minutes: 35
@@ -449,7 +449,7 @@ jobs:
           if-no-files-found: ignore
 
   report:
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     needs: [prepare-run, dispatch-begin, workers]
     if: always()
     permissions:

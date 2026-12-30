@@ -36,7 +36,7 @@ concurrency:
 jobs:
   draft:
     name: Draft docs PR
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     if: |
       github.event_name == 'workflow_dispatch' ||
       (github.event.pull_request.merged == true &&
@@ -324,7 +324,7 @@ jobs:
 
   sync:
     name: Mark Docs/Done
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     if: |
       github.event_name == 'pull_request' &&
       github.event.action == 'closed' &&

@@ -112,7 +112,7 @@ jobs:
       group: e2e-status-publish-${{ inputs.commit_sha }}
       cancel-in-progress: false
       queue: max
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     permissions:
       contents: read
       id-token: write
@@ -205,7 +205,7 @@ jobs:
   # on webapp/package-lock.json and is shared with webapp-ci.yml jobs.
   prep-deps:
     name: prep-deps
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 15
     permissions:
       contents: read
@@ -248,7 +248,7 @@ jobs:
   # system io's inactivity window. Workers here have the upgrade harness to get through first, so
   # the gap is wider than the full suite's — see the harness note on the workers job.
   dispatch-begin:
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     needs: [prepare-run, prep-deps]
     permissions:
       contents: read
@@ -279,7 +279,7 @@ jobs:
 
   workers:
     name: rolling-upgrade-${{ inputs.upgrade_from_context_label }}-${{ matrix.worker_index }}
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     # Longer than the full suite's 30m workers: each one upgrades a server before it draws its
     # first spec, which costs two image pulls plus the swap.
     timeout-minutes: 60
@@ -409,7 +409,7 @@ jobs:
           if-no-files-found: ignore
 
   report:
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     needs: [prepare-run, dispatch-begin, workers]
     if: always()
     permissions:

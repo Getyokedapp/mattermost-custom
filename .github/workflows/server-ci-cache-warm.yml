@@ -22,7 +22,7 @@ permissions:
 jobs:
   warm:
     name: Warm Go Module and Build Cache
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     # Don't let a hung run hold the concurrency group for the default 6 hours.
     timeout-minutes: 60
     steps:

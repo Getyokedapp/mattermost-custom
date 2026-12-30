@@ -24,7 +24,7 @@ permissions:
 jobs:
   buildenv:
     name: Build Environment
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     outputs:
       build-server-tag: ${{ steps.calculate.outputs.BUILD_SERVER_TAG }}
     steps:

@@ -30,7 +30,7 @@ env:
 jobs:
   image:
     name: Build patched image
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     timeout-minutes: 90
     permissions:
       contents: read

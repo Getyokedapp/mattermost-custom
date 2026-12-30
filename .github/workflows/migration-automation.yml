@@ -27,7 +27,7 @@ concurrency:
 jobs:
   generate:
     name: Generate migration review & release notes
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
  
     steps:
       - name: Checkout

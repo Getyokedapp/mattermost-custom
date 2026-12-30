@@ -23,7 +23,7 @@ jobs:
   tag-public-module:
     permissions:
       contents: write
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     env:
       COMMIT_SHA: ${{ inputs.commit_sha }}
     steps:

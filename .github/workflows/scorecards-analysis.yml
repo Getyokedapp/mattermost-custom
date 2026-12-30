@@ -11,7 +11,7 @@ jobs:
   analysis:
     name: Scorecard analysis
     if: github.repository_owner == 'mattermost'
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     permissions:
       contents: read
       # Needed to upload the results to code-scanning dashboard.
