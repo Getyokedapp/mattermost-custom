@@ -448,19 +448,19 @@ diff --git a/server/channels/app/user.go b/server/channels/app/user.go
 index 09e5591b86..a9825fe780 100644
 --- a/server/channels/app/user.go
 +++ b/server/channels/app/user.go
-@@ -483,9 +483,10 @@ func (a *App) CreateOAuthUser(rctx request.CTX, service string, userData io.Read
+@@ -500,9 +500,10 @@ func (a *App) CreateOAuthUser(rctx request.CTX, service string, userData io.Read
  
  	userByEmail, _ := a.ch.srv.userService.GetUserByEmail(user.Email)
  	if userByEmail != nil {
 -		if userByEmail.AuthService == "" {
--			return nil, model.NewAppError("CreateOAuthUser", "api.user.create_oauth_user.already_attached.app_error", map[string]any{"Service": service, "Auth": model.UserAuthServiceEmail}, "email="+user.Email, http.StatusBadRequest)
+-			return nil, false, model.NewAppError("CreateOAuthUser", "api.user.create_oauth_user.already_attached.app_error", map[string]any{"Service": service, "Auth": model.UserAuthServiceEmail}, "email="+user.Email, http.StatusBadRequest)
 -		}
 +		// Patched: a user that already exists with this email (created by hand, by
 +		// invite, or by another provider) is linked to the SSO provider instead of
 +		// being rejected with already_attached. The IdP is operator-controlled, so an
 +		// email match is an acceptable identity proof during migration.
  		if provider.IsSameUser(rctx, userByEmail, user) {
- 			if _, err = a.Srv().Store().User().UpdateAuthData(userByEmail.Id, user.AuthService, user.AuthData, "", false); err != nil {
+ 			if _, updateErr := a.Srv().Store().User().UpdateAuthData(userByEmail.Id, user.AuthService, user.AuthData, "", false); updateErr != nil {
  				// if the user is not updated, write a warning to the log, but don't prevent user login
 diff --git a/server/cmd/mattermost/main.go b/server/cmd/mattermost/main.go
 index 5fb4b4a005..e59c96ec47 100644
@@ -479,7 +479,7 @@ diff --git a/server/config/client.go b/server/config/client.go
 index d977af27e5..da1dbef7c4 100644
 --- a/server/config/client.go
 +++ b/server/config/client.go
-@@ -369,9 +369,11 @@ func GenerateLimitedClientConfig(c *model.Config, telemetryID string, license *m
+@@ -383,9 +383,11 @@ func GenerateLimitedClientConfig(c *model.Config, telemetryID string, license *m
  	props["SamlLoginButtonText"] = ""
  	props["EnableSignUpWithGoogle"] = "false"
  	props["EnableSignUpWithOffice365"] = "false"
@@ -491,6 +491,6 @@ index d977af27e5..da1dbef7c4 100644
 +	props["EnableSignUpWithOpenId"] = strconv.FormatBool(*c.OpenIdSettings.Enable)
 +	props["OpenIdButtonText"] = *c.OpenIdSettings.ButtonText
 +	props["OpenIdButtonColor"] = *c.OpenIdSettings.ButtonColor
- 	props["CWSURL"] = ""
  	props["EnableCustomBrand"] = strconv.FormatBool(*c.TeamSettings.EnableCustomBrand)
  	props["CustomBrandText"] = *c.TeamSettings.CustomBrandText
+ 	props["CustomDescriptionText"] = *c.TeamSettings.CustomDescriptionText
