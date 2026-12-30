@@ -56,8 +56,9 @@ jobs:
         run: |
           set -euo pipefail
           tag='${{ steps.tag.outputs.tag }}'
-          mkdir -p "$RUNNER_TEMP/patches"
+          mkdir -p "$RUNNER_TEMP/patches" "$RUNNER_TEMP/scripts"
           cp patches/*.patch "$RUNNER_TEMP/patches/"
+          cp scripts/*.mjs "$RUNNER_TEMP/scripts/"
           git switch --detach "refs/tags/${tag}"
           for patch in "$RUNNER_TEMP"/patches/*.patch; do
             git apply -v "${patch}"
@@ -118,7 +119,7 @@ jobs:
           # large enterprise layers.
           docker save -o "${RUNNER_TEMP}/mattermost-image.tar" "${image}:edge"
 
-          REGISTRY="$REGISTRY" node scripts/push-oci.mjs \
+          REGISTRY="$REGISTRY" node "${RUNNER_TEMP}/scripts/push-oci.mjs" \
             --repo "$REGISTRY_REPO" \
             --tag edge \
             --tag "mm-${TAG}-${short}" \
@@ -134,5 +135,5 @@ jobs:
           REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
         run: |
           # Keep the six newest pinned builds; :edge does not match the prefix.
-          node scripts/prune-tags.mjs \
+          node "${RUNNER_TEMP}/scripts/prune-tags.mjs" \
             --repo "$REGISTRY_REPO" --prefix mm- --keep 6 --apply
